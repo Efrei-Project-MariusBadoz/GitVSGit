@@ -1,0 +1,529 @@
+/* ========================================================================
+   FICHIER : index.css
+   ROLE   : Feuille de style globale pour GitVsGit.
+            Mobile-first : les styles de base sont pour les petits ecrans.
+            Les media queries ajoutent les colonnes sur les grands ecrans.
+   ======================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #cce0f5;
+  color: #1e3a5f;
+  min-height: 100vh;
+}
+
+/* ========================================================================
+   APP CONTAINER ET EN-TETE
+   ======================================================================== */
+.app-container {
+  width: 100%;
+  padding: 24px 16px;
+}
+
+@media (min-width: 640px) {
+  .app-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #818cf8, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+}
+
+@media (min-width: 640px) {
+  .app-header h1 {
+    font-size: 3rem;
+  }
+}
+
+.app-subtitle {
+  color: #94a3b8;
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+/* ========================================================================
+   FORMULAIRE DE COMPARAISON
+   ======================================================================== */
+.formulaire-comparaison {
+  background: #e8f4ff;
+  border: 1px solid #93c5fd;
+  border-radius: 16px;
+  padding: 20px 16px;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 10px rgba(59,130,246,0.1);
+}
+
+@media (min-width: 640px) {
+  .formulaire-comparaison {
+    padding: 28px;
+  }
+}
+
+/* -- Mobile : champs en colonne -- */
+/* ========================================================================
+   ONGLETS MODE (Dépôts / Comptes)
+   ======================================================================== */
+.onglets-mode {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.onglet-btn {
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #08194e;
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 8px 4px;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.onglet-btn:hover {
+  border-bottom-color: #c19e07;
+  color: #c19e07;
+}
+
+.onglet-btn.actif {
+  border-bottom-color: #c19e07;
+  color: #c19e07;
+}
+
+.champs-depots {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* -- Desktop : champs cote a cote -- */
+@media (min-width: 640px) {
+  .champs-depots {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.champ-groupe {
+  flex: 1;
+}
+
+.champ-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3b82f6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.champ-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: #dbeafe;
+  border: 2px solid #93c5fd;
+  border-radius: 10px;
+  color: #1e3a5f;
+  font-family: "Inter", monospace;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.champ-input:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.separateur-vs {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #34d399;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .separateur-vs {
+    margin-top: 20px;
+    font-size: 1.4rem;
+  }
+}
+
+.bouton-comparer {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #818cf8, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.bouton-comparer:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.bouton-comparer:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ========================================================================
+   ERREUR ET CHARGEMENT
+   ======================================================================== */
+.message-erreur {
+  background: #7f1d1d;
+  border: 1px solid #dc2626;
+  color: #fca5a5;
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+.chargement {
+  text-align: center;
+  padding: 48px 0;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #818cf8;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  animation: tourner 0.8s linear infinite;
+}
+
+@keyframes tourner {
+  to { transform: rotate(360deg); }
+}
+
+.chargement p {
+  color: #64748b;
+}
+
+/* ========================================================================
+   DASHBOARD
+   ======================================================================== */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+/* -- Mobile : cartes en colonne -- */
+.dashboard-cartes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* -- Desktop : cartes cote a cote -- */
+@media (min-width: 640px) {
+  .dashboard-cartes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ========================================================================
+   CARTE DE DEPOT
+   ======================================================================== */
+.carte-repo {
+  background: #e8f4ff;
+  border: 1px solid #93c5fd;
+  border-top: 4px solid;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(59,130,246,0.1);
+}
+
+@media (min-width: 640px) {
+  .carte-repo {
+    padding: 22px;
+  }
+}
+
+.carte-repo-titre {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  text-decoration: none;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.carte-repo-titre:hover {
+  text-decoration: underline;
+}
+
+.carte-repo-description {
+  font-size: 0.82rem;
+  color: #3b5f8f;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+/* -- Mobile : stats en 2 colonnes -- */
+.carte-repo-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* -- Desktop : stats en 4 colonnes -- */
+@media (min-width: 640px) {
+  .carte-repo-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-valeur {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.carte-repo-langage {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ========================================================================
+   GRAPHIQUES ET STATS
+   ======================================================================== */
+.graphique-conteneur {
+  background: #e8f4ff;
+  border: 1px solid #93c5fd;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(59,130,246,0.1);
+}
+
+@media (min-width: 640px) {
+  .graphique-conteneur {
+    padding: 24px;
+  }
+}
+
+.graphique-titre {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 16px;
+}
+
+.graphique-sous-titre {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-top: -12px;
+  margin-bottom: 18px;
+}
+
+/* -- Issues stat -- */
+.issues-comparaison {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.issue-ligne {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.issue-nom {
+  font-weight: 600;
+  font-size: 0.85rem;
+  width: 70px;
+  flex-shrink: 0;
+}
+
+.issue-barre-fond {
+  flex: 1;
+  min-width: 80px;
+  height: 10px;
+  background: #bfdbfe;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.issue-barre-remplie {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.issue-valeur {
+  font-size: 0.8rem;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* ========================================================================
+   HISTORIQUE DES DUELS
+   ======================================================================== */
+.historique-panneau {
+  margin-top: 16px;
+}
+
+.historique-titre {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #93c5fd;
+}
+
+.historique-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* -- Mobile : historique en colonne -- */
+.historique-entree {
+  background:transparent;
+  border: 1px solid #08194e;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 1px 5px rgba(59,130,246,0.08);
+}
+
+/* -- Desktop : historique en ligne -- */
+@media (min-width: 640px) {
+  .historique-entree {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+  }
+}
+
+.historique-depots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.historique-repo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #c19e07;
+  font-family: monospace;
+  word-break: break-all;
+}
+
+.historique-separateur {
+  font-size: 0.75rem;
+  color: #08194e;
+  font-weight: 700;
+}
+
+.historique-meta {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .historique-meta {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-end;
+  }
+}
+
+.historique-date {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.historique-gagnant {
+  font-size: 0.78rem;
+  color: #059669;
+}
+
+.bouton-rejouer {
+  padding: 7px 14px;
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 0.82rem;
+  cursor: pointer;
+  align-self: flex-end;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+@media (min-width: 640px) {
+  .bouton-rejouer {
+    align-self: auto;
+    flex-shrink: 0;
+  }
+}
+
+.bouton-rejouer:hover {
+  border-color: #818cf8;
+  color: #818cf8;
+}
